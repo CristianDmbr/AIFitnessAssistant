@@ -6,7 +6,7 @@ from rest_framework import status
 from django.contrib.auth import get_user_model
 from django.shortcuts import get_object_or_404
 
-from .serializers import RegistrationSerializer
+from .serializers import RegistrationSerializer, FitnessProfileSerializer
 from .tokens import EmailVerificationToken
 
 
@@ -47,8 +47,12 @@ class VerificationView(APIView):
                 user = get_object_or_404(User, pk = user_id)
 
                 if user.is_email_verified:
-                    return Response(
-                        {"message" : "Email has already been verified"},
+                        return Response(
+                        {
+                            "message": "Email has already been verified",
+                            "username": user.username,
+                            "email": user.email
+                        },
                         status = status.HTTP_200_OK
                     )
                 else:
@@ -57,7 +61,12 @@ class VerificationView(APIView):
                     user.save()
 
                     return Response(
-                        {"message" : "Email verified successfully. Your account is now active. "},
+                        {
+                            "message" : "Email verified successfully. Your account is now active.",
+                            "username" : user.username,
+                            "email" : user.email,
+                            "user_pk" : user.pk 
+                        },
                         status = status.HTTP_200_OK
                     )
 
@@ -71,3 +80,22 @@ class VerificationView(APIView):
                     },
                     status = status.HTTP_404_NOT_FOUND
                 )
+
+class FitnessProfileGroupAPI(APIView):
+    def post(self, request):
+
+        serializer = FitnessProfileSerializer(data = request.data)
+
+        if serializer.is_valid():
+            fitness_profile = serializer.save()
+            return Response(
+                {
+                    "message":"Fitness Account Successfully Created",
+                    "fitness_profile" : fitness_profile
+                },
+                status = status.HTTP_200_OK
+            )
+        else:
+            return Response(
+                status = status.HTTP_400_BAD_REQUEST
+            )

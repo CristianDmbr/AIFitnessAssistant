@@ -4,6 +4,7 @@ from django.contrib.auth import get_user_model
 from django.db import transaction
 from .tokens import EmailVerificationToken
 from .emails import send_verification_email
+from .models import FitnessProfile
 
 User = get_user_model()
 
@@ -40,3 +41,9 @@ class RegistrationSerializer(serializers.ModelSerializer):
         )
 
         return user
+    
+class FitnessProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = FitnessProfile
+        fields = ["user", "gender","height_cm","date_of_birth","physical_limitations","physical_limitations_more_info","fitness_goal","workout_preference","athletic_experience","workouts_per_week","workout_duration"]
+
