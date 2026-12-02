@@ -1,6 +1,10 @@
 To Do:
 
+# Just start compleing the form fields ###########################################################################################
+# Learn how to implement the Fitness Goal model
 # Complete Fitness Profile Page
+  # Make Fitness Profile serializer
+  # Make API view for creating the Fitness Profile
 # Difference between useParams and useSearchParams
 
 Email Verification

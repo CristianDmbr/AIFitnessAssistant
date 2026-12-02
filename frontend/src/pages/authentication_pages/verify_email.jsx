@@ -8,6 +8,9 @@ function VerifyEmail() {
     const token = searchParams.get("token");
 
     function HandleTokenVerification (){
+
+        console.log("Button Clicked");
+
         const body = {
             "token" : token
         }
@@ -20,22 +23,30 @@ function VerifyEmail() {
             body : JSON.stringify(body)
         })
         .then(response => {
-            if (response.ok) {
-                navigate("/complete-fitness-profile", {
+            if (!response.ok) {
+                return response.json().then( data => {
+                    console.error("Verification Failed",data)
+                });
+            }
+            return response.json()
+        })
+        .then(data => {
+            if (data && data.username && data.email){
+                navigate("/complete-fitness-profile",{
                     state : {
-                        username : data.username,
-                        email : data.email
+                        "username" : data.username,
+                        "email" : data.email,
+                        "user_pk" : data.user_pk
                     }
                 });
             }
-        });
-    
+        })
+    }
     return (
         <div>
             <h1>Email Verification : </h1>
             <button onClick={HandleTokenVerification}>Confirm</button>
         </div>)
-    }
 }
     
-export default VerifyEmail();
+export default VerifyEmail;

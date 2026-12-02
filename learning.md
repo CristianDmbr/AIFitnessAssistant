@@ -338,3 +338,22 @@ location now holds :
    - We can retrieve the information attatched to the navigation.
    - Temporary information passed between pages.
 
+# userParams useSearchParams
+1. URL path parameters : 
+fitnessapp.com/exercises/25 with
+<Route
+    path="/exercises/:exerciseId"
+    element={<ExerciseDetails />}
+/>
+
+extract the url parameter : <const { exerciseId } = useParams();>
+2. URL query parameters:
+<fitnessapp.com/exercises?muscle=chest&difficulty=beginner>
+<    const [searchParams] = useSearchParams();
+
+    const muscle = searchParams.get("muscle");
+    const difficulty = searchParams.get("difficulty");>
+
+# URL parameter vs URL query parameter
+1. URL parameter : Which resource is wanted
+2. Query parameters : change how a collection of resources is displayed
