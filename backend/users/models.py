@@ -94,7 +94,6 @@ class FitnessProfile(models.Model):
         ("powerlifting", "Powerlifting"),
         ("weightlifting", "Olympic Weightlifting"),
         ("strength_training", "General Strength Training"),
-        ("hypertrophy", "Hypertrophy Training"),
         ("strongman", "Strongman"),
 
         # Bodyweight training
@@ -107,33 +106,6 @@ class FitnessProfile(models.Model):
         ("crossfit", "CrossFit"),
         ("functional_fitness", "Functional Fitness"),
         ("circuit_training", "Circuit Training"),
-        ("hiit", "High-Intensity Interval Training (HIIT)"),
-
-        # Cardiovascular and endurance
-        ("running", "Running"),
-        ("cycling", "Cycling"),
-        ("swimming", "Swimming"),
-        ("rowing", "Rowing"),
-        ("triathlon", "Triathlon"),
-        ("endurance_training", "Endurance Training"),
-
-        # Mobility and flexibility
-        ("yoga", "Yoga"),
-        ("pilates", "Pilates"),
-        ("mobility_training", "Mobility Training"),
-        ("stretching", "Stretching"),
-
-        # Sports and athletic development
-        ("athletic_training", "Athletic Performance Training"),
-        ("sports_conditioning", "Sports Conditioning"),
-        ("martial_arts", "Martial Arts"),
-        ("boxing", "Boxing"),
-        ("combat_sports", "Combat Sports"),
-        ("speed_agility", "Speed and Agility Training"),
-
-        # General fitness
-        ("general_fitness", "General Fitness"),
-        ("weight_loss_training", "Weight Loss Training"),
     ]
 
     WORKOUT_FREQUENCY = [
@@ -176,7 +148,12 @@ class FitnessProfile(models.Model):
     )
 
     gender = models.CharField(choices = GENDERS , null = False, blank = False, max_length = 50)
-    height_cm = models.PositiveSmallIntegerField(validators = [MinValueValidator(50),MaxValueValidator(250)])
+    height_cm = models.DecimalField( max_digits=5, decimal_places=2,
+            validators=[
+                MinValueValidator(50),
+                MaxValueValidator(250)
+            ]
+        )
     date_of_birth = models.DateField(null = False, blank = False)
     physical_limitations = models.CharField(choices = PHYSICAL_LIMITATIONS, null = True, blank = True, max_length = 50)
     physical_limitations_more_info = models.TextField(null = True, blank = True)
